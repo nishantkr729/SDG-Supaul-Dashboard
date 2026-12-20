@@ -42,7 +42,8 @@ h1{flex:1;text-align:center;border:3px solid var(--ink);border-radius:999px;padd
 .grow{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:10px;align-items:center;width:100%;background:none;border:0;padding:13px 2px;cursor:pointer;text-align:left;font:inherit;transition:background .2s}
 .grow:hover{background:#f4f8fb}.grow:active{transform:scale(.995)}
 .gname{display:flex;gap:12px;align-items:center;font-weight:800;font-size:17px}
-.tile{flex:0 0 44px;height:44px;border-radius:10px;color:#fff;font-weight:900;display:grid;place-items:center;font-size:18px;transition:transform .35s var(--ease)}
+.tile{flex:0 0 56px;width:56px;height:56px;border-radius:12px;color:#fff;font-weight:900;display:grid;place-items:center;font-size:18px;transition:transform .35s var(--ease);overflow:hidden}
+.tile img{width:56px;height:56px;display:block}
 .grow:hover .tile{transform:rotate(-6deg) scale(1.1)}
 .cell{font-weight:900;font-size:clamp(17px,3vw,24px)}
 .cell small{display:block;font-weight:700;color:#46586a;font-size:12.5px}
@@ -89,11 +90,12 @@ for(const k of['india','bihar','supaul']){const o=D.overall[k];
  requestAnimationFrame(()=>document.getElementById('m-'+k).style.width=o.score+'%');
  const el=document.querySelector(`[data-count="${k}"]`);const t0=performance.now();
  (function tick(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=(o.score*e).toFixed(1);if(p<1)requestAnimationFrame(tick)})(t0);}
+const ICONS=['01NoPoverty','02ZeroHunger','03GoodHealth','04QualityEducation','05GenderEquality','06CleanWaterSanitation','07AffordableCleanEnergy','08DecentWorkEconomicGrowth','09IndustryInnovationInfrastructure','10ReducedInequalities','11SustainableCitiesCommunities','12ResponsibleConsumptionProduction','13ClimateAction','14LifeBelowWater','15LifeOnLand','16PeaceJusticeStrongInstitutions','17PartnershipsGoals'];
 const fmtS=v=>v==null?'—':v.toFixed(1);
 const cell=(v,c,cov,rows)=>`<div class="cell" style="color:${c}">${fmtS(v)}<small>${v==null?'no scored data':cov+' of '+rows+' indicators'}</small><div class="bar"><i data-w="${v||0}" style="background:${c}"></i></div></div>`;
 document.getElementById('goals').innerHTML=D.goals.map(g=>`
 <div class="goal"><button class="grow" onclick="this.parentElement.classList.toggle('open')">
- <div class="gname"><div class="tile" style="background:${g.color}">${g.n}</div><span>SDG ${g.n}: ${g.name} <span class="chev">›</span></span></div>
+ <div class="gname"><div class="tile" style="background:${g.color}"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sustainable%20Development%20Goal%20${ICONS[g.n-1]}.svg?width=120" alt="SDG ${g.n} logo" loading="lazy" onerror="this.remove()"></div><span>SDG ${g.n}: ${g.name} <span class="chev">›</span></span></div>
  ${cell(g.india,'var(--ind)',g.cov[0],g.rows)}${cell(g.bihar,'var(--bih)',g.cov[1],g.rows)}${cell(g.supaul,'var(--sup)',g.cov[2],g.rows)}
 </button><div class="detail">
  <div class="common">
