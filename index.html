@@ -65,6 +65,7 @@ td.v{font-weight:750;white-space:nowrap}td.v small{display:block;color:var(--mut
 .goal.open .chev{transform:rotate(90deg)}
 @media(max-width:760px){.hero{grid-template-columns:1fr 1fr}.logo{grid-column:1/-1;flex-direction:row;gap:16px}.wheel{width:92px;height:92px}.head,.grow{grid-template-columns:1.35fr .8fr .8fr .8fr}.gname span{font-size:13.5px}.tile{flex-basis:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body.suponly tr.nosup{display:none}
 </style></head><body>
 <div class="top"><div class="badge"><div class="badgemap"><span class="cropmap badge-crop"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bihar_district_location_map_Supaul.svg/500px-Bihar_district_location_map_Supaul.svg.png" alt="Map of Supaul district"></span><b>SDG</b></div><span>Supaul</span></div><h1>Ranking Dashboard</h1></div>
 <section class="hero">
@@ -74,6 +75,7 @@ td.v{font-weight:750;white-space:nowrap}td.v small{display:block;color:var(--mut
  <div class="rank" style="--c:var(--sup)"><span class="cropmap"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bihar_district_location_map_Supaul.svg/500px-Bihar_district_location_map_Supaul.svg.png" alt="Map of Supaul district"></span><h2>Supaul SDG Rank</h2><div class="big" data-count="supaul">0</div><span class="pos" id="pos-supaul"></span><div class="meter"><i id="m-supaul"></i></div><p class="sub" id="sub-supaul"></p></div>
 </section>
 <section class="panel">
+ <button id="suponly" onclick="document.body.classList.toggle('suponly');this.textContent=document.body.classList.contains('suponly')?'Show all indicators':'Show only Supaul-data indicators (61 rows)'" style="margin:0 0 12px;padding:10px 18px;border-radius:999px;border:3px solid var(--sup);background:#fff;color:var(--sup);font-weight:800;font-size:15px;cursor:pointer">Show only Supaul-data indicators (61 rows)</button>
  <div class="head"><div class="pill">Goals</div><div class="pill ind">IND</div><div class="pill bih">Bihar</div><div class="pill sup">Supaul</div></div>
  <div id="goals"></div>
 </section>
@@ -106,7 +108,7 @@ document.getElementById('goals').innerHTML=D.goals.map(g=>`
   <span class="chip">Supaul vs Bihar: <b>${g.commonSB[2]?fmtS(g.commonSB[1])+' vs '+fmtS(g.commonSB[0]):'no common scored indicators'}</b>${g.commonSB[2]?' ('+g.commonSB[2]+' indicators)':''}</span>
  </div>
  <table><tr><th>Indicator</th><th>India</th><th>Bihar</th><th>Supaul</th></tr>
- ${g.indicators.map(i=>`<tr><td><b>${i.code}</b> ${i.name}</td>
+ ${g.indicators.map(i=>`<tr class="${i.sv&&i.sv!=='—'?'hassup':'nosup'}"><td><b>${i.code}</b> ${i.name}</td>
   <td class="v">${i.iv}<small>${i.iy||''}${i.is_!=null?' · score '+i.is_.toFixed(1):''}</small></td>
   <td class="v">${i.bv}<small>${i.by||''}${i.bs!=null?' · score '+i.bs.toFixed(1):''}</small></td>
   <td class="v">${i.sv}<small>${i.sy||''}${i.ss!=null?' · score '+i.ss.toFixed(1):''}</small></td></tr>`).join('')}
