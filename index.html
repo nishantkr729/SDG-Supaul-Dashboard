@@ -90,7 +90,7 @@ for(const k of['india','bihar','supaul']){const o=D.overall[k];
  requestAnimationFrame(()=>document.getElementById('m-'+k).style.width=o.score+'%');
  const el=document.querySelector(`[data-count="${k}"]`);const t0=performance.now();
  (function tick(t){const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=(o.score*e).toFixed(1);if(p<1)requestAnimationFrame(tick)})(t0);}
-const ICONS=['01NoPoverty','02ZeroHunger','03GoodHealth','04QualityEducation','05GenderEquality','06CleanWaterSanitation','07AffordableCleanEnergy','08DecentWorkEconomicGrowth','09IndustryInnovationInfrastructure','10ReducedInequalities','11SustainableCitiesCommunities','12ResponsibleConsumptionProduction','13ClimateAction','14LifeBelowWater','15LifeOnLand','16PeaceJusticeStrongInstitutions','17PartnershipsGoals'];
+const ICONS=['01NoPoverty','02ZeroHunger','03GoodHealth','04QualityEducation','05GenderEquality','06CleanWaterSanitation','07CleanEnergy','08DecentWork','09Industry','10ReducedInequalities','11SustainableCities','12ResponsibleConsumption','13Climate','14LifeBelowWater','15LifeOnLand','16PeaceJusticeInstitutions','17Partnerships'];
 const fmtS=v=>v==null?'—':v.toFixed(1);
 const cell=(v,c,cov,rows)=>`<div class="cell" style="color:${c}">${fmtS(v)}<small>${v==null?'no scored data':cov+' of '+rows+' indicators'}</small><div class="bar"><i data-w="${v||0}" style="background:${c}"></i></div></div>`;
 document.getElementById('goals').innerHTML=D.goals.map(g=>`
