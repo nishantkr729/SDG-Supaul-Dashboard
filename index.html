@@ -127,10 +127,14 @@ function toggleBlocks(){
  b.textContent=show?'Back to Goals':'Block Data';
  if(show&&!v.innerHTML){
   let dept='';
-  v.innerHTML='<p style="font-weight:700;color:#33475B">Bihar vs Supaul district vs every block — darker blue = higher value in that row.</p>'+BLOCKROWS.map(r=>{
-   const head=r.dept!==dept?`<h2 style="margin:22px 0 8px;color:#10243E">${dept=r.dept}</h2>`:'';
+  const th='padding:10px 8px;background:#10243E;color:#fff;font-size:13px;text-align:center;white-space:nowrap';
+  const td='padding:8px;font-size:14px;text-align:center;border-bottom:1px solid #E3EAF2;white-space:nowrap';
+  v.innerHTML='<p style="font-weight:700;color:#33475B">Bihar vs Supaul district vs every block. Scroll sideways on phone. Darker blue = higher value in that row.</p>'+BLOCKROWS.map(r=>{
+   const head=r.dept!==dept?`${dept?'</tbody></table></div>':''}<h2 style="margin:24px 0 8px;color:#10243E">${dept=r.dept}</h2><div style="overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(16,36,62,.08)"><table style="border-collapse:collapse;min-width:1180px;width:100%"><thead><tr><th style="${th};text-align:left;position:sticky;left:0;z-index:2">Indicator</th><th style="${th}">Bihar</th><th style="${th};background:#8B1E1E">Supaul District</th>${BLOCKNAMES.map(b=>`<th style="${th}">${b}</th>`).join('')}</tr></thead><tbody>`:'';
    const vs=r.blocks.filter(x=>x!=null);const lo=Math.min(...vs),hi=Math.max(...vs);
-   const chips=r.blocks.map((val,i)=>val==null?`<span class="blk">${BLOCKNAMES[i]}<b>—</b></span>`:`<span class="blk" style="background:rgba(38,109,179,${hi>lo?0.12+0.68*(val-lo)/(hi-lo):0.3})">${BLOCKNAMES[i]}<b>${val}</b></span>`).join('');
+   const cells=r.blocks.map(val=>val==null?`<td style="${td};color:#98A6B5">—</td>`:`<td style="${td};font-weight:700;background:rgba(38,109,179,${hi>lo?0.10+0.62*(val-lo)/(hi-lo):0.28})">${val}</td>`).join('');
+   return head+`<tr><td style="${td};text-align:left;white-space:normal;min-width:260px;position:sticky;left:0;background:#fff;font-weight:600"><b>${r.code}</b> ${r.name}</td><td style="${td};font-weight:800;color:#2E6DA4">${r.bihar===''?'—':r.bihar}</td><td style="${td};font-weight:800;color:#C00000;background:#FDECEC">${r.district}</td>${cells}</tr>`;
+  }).join('')+'</tbody></table></div>';
    return head+`<div style="background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 2px 8px rgba(16,36,62,.08)"><b>${r.code}</b> ${r.name}<div style="margin-top:6px;font-weight:800"><span style="color:#2E6DA4">Bihar: ${r.bihar===''?'—':r.bihar}</span> &nbsp; <span style="color:#C00000">Supaul district: ${r.district}</span></div><div class="blocks">${chips}</div></div>`;
   }).join('');
  }
