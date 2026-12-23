@@ -135,8 +135,6 @@ function toggleBlocks(){
    const cells=r.blocks.map(val=>val==null?`<td style="${td};color:#98A6B5">—</td>`:`<td style="${td};font-weight:700;background:rgba(38,109,179,${hi>lo?0.10+0.62*(val-lo)/(hi-lo):0.28})">${val}</td>`).join('');
    return head+`<tr><td style="${td};text-align:left;white-space:normal;min-width:260px;position:sticky;left:0;background:#fff;font-weight:600"><b>${r.code}</b> ${r.name}</td><td style="${td};font-weight:800;color:#2E6DA4">${r.bihar===''?'—':r.bihar}</td><td style="${td};font-weight:800;color:#C00000;background:#FDECEC">${r.district}</td>${cells}</tr>`;
   }).join('')+'</tbody></table></div>';
-   return head+`<div style="background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 2px 8px rgba(16,36,62,.08)"><b>${r.code}</b> ${r.name}<div style="margin-top:6px;font-weight:800"><span style="color:#2E6DA4">Bihar: ${r.bihar===''?'—':r.bihar}</span> &nbsp; <span style="color:#C00000">Supaul district: ${r.district}</span></div><div class="blocks">${chips}</div></div>`;
-  }).join('');
  }
 }
 </script></body></html>
