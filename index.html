@@ -96,6 +96,20 @@ button{transition:transform .15s,box-shadow .15s}button:hover{transform:translat
  .head,.grow{grid-template-columns:1.25fr .75fr .75fr .75fr}
  .gname span{font-size:12.5px}
 }
+
+@media(max-width:760px){
+ .top{flex-direction:column;gap:8px}
+ .hero{grid-template-columns:1fr!important}
+ .logo{flex-direction:row!important;justify-content:center;padding:10px}
+ .wheel{width:64px!important;height:64px!important}
+ .card{display:flex;align-items:center;gap:12px;text-align:left}
+ .head,.grow{grid-template-columns:1.5fr .7fr .7fr .7fr!important;padding:10px 8px!important}
+ .tile{flex-basis:30px!important;height:30px!important}
+ .gname{gap:8px!important}
+ #blockView td:first-child{min-width:135px!important;max-width:135px;font-size:12px!important}
+ #blockView table{min-width:860px!important}
+ #blockView th,#blockView td{padding:6px 5px!important}
+}
 </style></head><body>
 <div class="top"><div class="badge"><div class="badgemap"><span class="cropmap badge-crop"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Bihar_district_location_map_Supaul.svg/500px-Bihar_district_location_map_Supaul.svg.png" alt="Map of Supaul district"></span><b>SDG</b></div><span>Supaul</span></div><h1>SDG Ranking Dashboard 2025 - 26</h1></div>
 <section class="hero">
